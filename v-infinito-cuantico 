@@ -1,0 +1,47 @@
+# V∞ CUÁNTICA 02: Persistencia Estructural y Reencaje en una Red de 12 Qubits con Geometría de Espiral Áurea bajo Decoherencia Ambiental
+
+**Fecha de validación computacional:** 27 de diciembre de 2026  
+**Marco teórico:** *Escombros en movimiento: del escombro inerte a la vida cuántica*  
+**Motor de simulación:** Trayectorias Cuánticas de Monte Carlo (Quantum Jumps) / Ecuación Maestra de Lindblad (`N = 12`, Espacio de Hilbert `2^12 = 4096`, `M = 100` trayectorias)
+
+---
+
+## 1. Resumen y Origen del Experimento
+
+Este repositorio contiene el código reproducible y los resultados validados de **V∞ CUÁNTICA 02**, la segunda etapa experimental computacional dentro del programa *Escombros en movimiento*.
+
+En la etapa previa (**V∞ Cuántica 01**), se observó que una cadena lineal aislada de 10 espines sometida a una perturbación intensa perdía completamente su correlación a larga distancia (`-0,24%`), conservando únicamente vínculos entre vecinos inmediatos (`65,55%`). Sin embargo, aquel modelo carecía de intercambio con el entorno (decoherencia) y presentaba efectos de borde propios de una geometría unidimensional recta.
+
+En **V∞ CUÁNTICA 02** se da el salto hacia una arquitectura física realista diseñada para operar en defectos de carburo de silicio (SiC) estabilizados por un entorno orgánico amortiguador (biofilm) y excitación fotónica dirigida:
+1. **Topología Cuasiperiódica:** Se reemplaza la cadena lineal por **12 qubits dispuestos en una Espiral Áurea (proporción de Fibonacci)**, equilibrando exactamente **33 pares cercanos** y **33 pares lejanos**.
+2. **Entorno Abierto (Decoherencia):** Se elimina el aislamiento ideal introduciendo canales de ruido de fase (*dephasing*, $L_i = \sqrt{\gamma} Z_i$) mediante 100 trayectorias cuánticas de Monte Carlo.
+3. **Ciclo Dinámico Completo (3 Fases):** Se evalúa secuencialmente la resistencia al impacto más ruido (Fase 1), la retención de memoria en entorno amortiguado (Fase 2) y el reencaje activo mediante disipación dirigida/bombeo fotónico (Fase 3).
+
+---
+
+## 2. Metodología de Simulación (Las 3 Fases)
+
+* **Estado Inicial ($|\psi_0\rangle$):** Estado fundamental del Hamiltoniano acoplado por distancia en la espiral áurea ($J_{ij} = J_0 / d_{ij}^{1.5}$ con campo transversal $h_x = 0.5$), con energía fundamental $E_0 = -14.3808$.
+* **Fase 1 — Perturbación Intensa y Decoherencia Ambiental:** Se aplica un pulso magnético desordenado fuerte ($I = 3.5$, $\Delta t = 1.5$) que reduce la fidelidad global al `4,66%`, seguido de `40` pasos de evolución abierta bajo ruido de fase intenso ($\gamma = 0.08$).
+* **Fase 2 — Estabilización Pasiva (Amortiguación del Entorno):** Se reduce la tasa de ruido ambiental en más de un orden de magnitud ($\gamma = 0.005$) durante `40` pasos adicionales para verificar si los vínculos residuales («escombros») se degradan o conservan memoria estructural.
+* **Fase 3 — Reencaje Activo (Excitación Fotónica / Disipación Dirigida):** Se incorpora un canal de relajación dirigida ($L_{\text{pump}, i} = \sqrt{\gamma_{\text{pump}}} \sigma_i^-$, con $\gamma_{\text{pump}} = 0.12$) durante `50` pasos para drenar la energía excedente del impacto y evaluar la reorganización colectiva.
+
+---
+
+## 3. Resultados Validados (100 Trayectorias de Monte Carlo)
+
+| Etapa del Experimento | Correlación Cercana (Media) | Retención Cercana (%) | Correlación Lejana (Media) | Retención Lejana (%) | Fidelidad Global (%) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **Estado Inicial (Ordenado)** | `0.9522` | `100,00%` | `0.9438` | `100,00%` | `100,00%` |
+| **Fin Fase 1 (Golpe + Ruido $\gamma=0.08$)** | `0.1931` | **`20,28%`** | `0.1452` | **`15,38%`** | `1,72%` |
+| **Fin Fase 2 (Entorno Calmado $\gamma=0.005$)** | `0.1878` | **`19,72%`** | `0.1388` | **`14,71%`** | `1,78%` |
+| **Mínimo Fase 3 (Punto Inflexión Paso 30)** | `0.0864` | `9,07%` | `0.0547` | `5,80%` | `1,88%` |
+| **Fin Fase 3 (Reencaje Naciente Paso 50)** | `0.0985` | **`10,34%`** | `0.0696` | **`7,37%`** | **`3,67%`** |
+
+---
+
+## 4. Hallazgos Principales
+
+1. **Resistencia Topológica al Colapso Global:** A diferencia de la cadena lineal aislada (donde la correlación lejana caía a `0%`), la geometría de Espiral Áurea sostiene una meseta estable de **`20,28%`** (cercana) y **`15,38%`** (lejana) incluso bajo ruido ambiental abierto, mientras la fidelidad global cae al `1,72%`.
+2. **Memoria Estructural Metaestable:** Al amortiguar el ruido en la Fase 2, los vínculos residuales permanecen estables sin degradarse (`19,72%` y `14,71%`, variación $< 0.7\%$), demostrando que la estructura local retiene memoria física del estado previo pero requiere un mecanismo activo para liberar la energía excedente.
+3. **Transición de Reencaje en Dos Tiempos:** Bajo disipación dirigida (Fase 3), el sistema atraviesa una fase inicial de limpieza energética hasta el paso 30 (`9,07%` cercana) y posteriormente invierte su pendiente, incrementando tanto las correlaciones locales (`+1,27%`) y lejanas (`+1,57%`) como duplicando la fidelidad global (`1,78% -> 3,67%`).
